@@ -1,6 +1,8 @@
-# Dance Practice
+<img src="docs/icon.png" width="96" alt="Danzie app icon: a yellow star dancing in headphones">
 
-An iOS app for learning choreography from videos. Slow the video down, mirror it, loop the tricky eight counts, hear the beat counted for you, and keep track of how much you practise, with an optional account that syncs your rooms and practice history across devices through a Spring Boot backend running on AWS.
+# Danzie
+
+Danzie is an iOS app for learning choreography from videos. Slow the video down, mirror it, loop the tricky eight counts, hear the beat counted for you, and keep track of how much you practise, with an optional account that syncs your rooms and practice history across devices through a Spring Boot backend running on AWS.
 
 [![Backend](https://github.com/RRRRAN704/dance-practice/actions/workflows/backend.yml/badge.svg)](https://github.com/RRRRAN704/dance-practice/actions/workflows/backend.yml)
 ![iOS 17+](https://img.shields.io/badge/iOS-17%2B-black)
