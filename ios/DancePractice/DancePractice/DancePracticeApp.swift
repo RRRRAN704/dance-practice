@@ -14,6 +14,7 @@ struct DancePracticeApp: App {
     @State private var accounts: AccountManager
     @State private var stores: AccountStores
     @State private var sync: SyncService
+    @State private var showSplash = true
 
     init() {
         let accounts = AccountManager()
@@ -25,10 +26,21 @@ struct DancePracticeApp: App {
 
     var body: some Scene {
         WindowGroup {
-            AccountScopedRoot(stores: stores)
-                .environment(accounts)
-                .environment(sync)
-                .task { await accounts.verifyAccount() }
+            ZStack {
+                AccountScopedRoot(stores: stores)
+                    .environment(accounts)
+                    .environment(sync)
+                    .task { await accounts.verifyAccount() }
+
+                // The app loads underneath while the opening animation plays.
+                if showSplash {
+                    SplashView {
+                        withAnimation(.easeOut(duration: 0.25)) { showSplash = false }
+                    }
+                    .transition(.opacity)
+                    .zIndex(1)
+                }
+            }
         }
     }
 }
