@@ -26,4 +26,5 @@ target/
 
 # Environment / secrets
 .env
-.env.*!.env.example
+.env.*
+!.env.example
